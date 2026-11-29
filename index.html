@@ -18,10 +18,11 @@ main{padding:1.35rem 0 2rem}.modes{display:grid;grid-template-columns:repeat(3,1
 .deck{grid-template-columns:repeat(3,minmax(0,1fr))}.deck-heading{font-size:1.1rem;margin-top:1.4rem}.deck-heading:first-of-type{color:#65400b}.deck-heading:nth-of-type(2){color:#153f34}@media(max-width:520px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .modes{grid-template-columns:repeat(4,minmax(0,1fr))}.symptom-options{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.symptom-options p{flex-basis:100%}.symptom-label{display:block;margin-top:1rem;font-weight:700}.symptom-options button{font-size:.9rem}.symptom-options .primary{background:#145848}.stage a{color:var(--green);text-underline-offset:3px}@media(max-width:760px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode span{display:none}}
 .drug-detail{padding:0;align-self:start}.drug-detail summary{cursor:pointer;padding:1rem;min-height:75px;color:var(--green)}.drug-detail summary:focus-visible{outline:3px solid #a16b04;outline-offset:2px}.drug-open{display:block;font-size:.8rem;margin-top:.25rem;color:var(--muted)}.drug-body{border-top:1px solid var(--line);padding:1rem}.drug-body h4{margin:1rem 0 .35rem;font-size:1rem}.drug-body h4:first-of-type{margin-top:.8rem}.drug-body p{margin:0 0 .65rem}.drug-detail[open] summary{background:var(--mint);border-radius:11px 11px 0 0}
+.brand{min-height:68px;gap:.7rem}.brand-logo{display:block;width:48px;height:48px;object-fit:contain;flex:none}@media(max-width:520px){.brand-logo{width:42px;height:42px}.brand{min-height:62px}.brand small{font-size:.72rem}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true">+</span> FarmaRepàs <small>CFGM Farmàcia</small></div></header>
+<header class="top"><div class="wrap brand"><img class="brand-logo" src="assets/farmarepas-mark.svg" width="48" height="48" alt="" aria-hidden="true"> FarmaRepàs <small>CFGM Farmàcia</small></div></header>
 <section class="hero"><div class="wrap"><div><h1>Principis actius i indicacions</h1><p>Practica la relació entre cada fàrmac i els seus usos terapèutics.</p></div><div class="count" id="total"></div></div></section>
 <main class="wrap">
 <nav class="modes" aria-label="Mode d’estudi">
