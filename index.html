@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmaRepàs · Principis actius i indicacions</title>
+<style>
+:root{color-scheme:light;--ink:#1d302c;--muted:#4c635d;--green:#145848;--deep:#103a31;--mint:#dff0e7;--paper:#f5f7f2;--line:#d5e2d9;--white:#fff;--amber:#ffe8ab;--error:#852c2b;font:16px/1.5 "DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button:disabled{cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a16b04;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.18}h1{font-size:clamp(2.15rem,5vw,3.6rem);letter-spacing:-.05em}h2{font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.025em}p+p{margin-top:.6rem}.wrap{width:min(1080px,calc(100% - 2rem));margin-inline:auto}
+.top{background:var(--deep);color:white}.brand{display:flex;gap:.65rem;align-items:center;min-height:58px;font-weight:750}.mark{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#bde9ce;color:var(--deep);font-size:1.3rem}.brand small{color:#c6ded4;font-weight:500;margin-left:auto}
+.hero{background:var(--deep);color:white;padding:1.85rem 0 2.5rem}.hero .wrap{display:flex;align-items:end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}.hero p{color:#d0e7dd;margin-top:.55rem}.count{background:#285247;color:#e5f4ec;border:1px solid #497369;border-radius:14px;padding:.6rem .95rem;font-size:.86rem}.count b{font-size:1.5rem;color:white;margin-right:.25rem}
+main{padding:1.35rem 0 2rem}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}.mode{background:white;border:1px solid var(--line);border-radius:14px;text-align:left;min-height:72px;padding:.7rem .9rem}.mode b,.mode span{display:block}.mode span{font-size:.83rem;color:var(--muted)}.mode[aria-pressed="true"]{background:var(--mint);border-color:#619787;color:#164e40;box-shadow:inset 0 0 0 1px #619787}.mode:hover,.choice:hover:not(:disabled),.tile:hover:not(:disabled){border-color:var(--green)}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(1rem,3vw,1.8rem);box-shadow:0 5px 22px #143a2810}.settings{display:grid;grid-template-columns:1.7fr 1.25fr .85fr auto;align-items:end;gap:.75rem}.settings label{display:block;font-size:.82rem;font-weight:750;color:var(--muted)}select,input{border:1px solid #a8beb2;border-radius:9px;background:white;display:block;width:100%;min-height:44px;margin-top:.3rem;padding:.55rem .65rem}.primary,.secondary{border:1px solid transparent;border-radius:10px;font-weight:750;padding:.62rem .95rem;min-height:44px}.primary{background:var(--green);color:white}.primary:hover{background:var(--deep)}.secondary{background:var(--mint);color:var(--deep);border-color:var(--line)}.secondary:hover{border-color:var(--green)}
+.stage{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1.15rem}.status,.actions{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}.status{font-size:.87rem;font-weight:700;color:var(--muted)}progress{width:100%;height:8px;display:block;accent-color:var(--green);margin:.55rem 0 1.1rem}.prompt{color:var(--muted);font-size:.93rem;margin-bottom:.35rem}.choices{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.choice{display:flex;align-items:center;gap:.75rem;text-align:left;border:1px solid var(--line);background:#f8fbf8;border-radius:12px;padding:.7rem .8rem;min-height:64px}.letter{display:grid;place-items:center;width:27px;height:27px;flex:none;background:#e3efe8;border-radius:7px;font-weight:800;color:var(--green)}.choice.good{background:#e2f5e7;border-color:#498b62}.choice.bad{background:#fff0eb;border-color:#b8544c}.feedback{margin-top:1rem;background:var(--mint);border-radius:11px;padding:.75rem .9rem}.feedback.bad{background:#fff0eb;color:var(--error)}.actions{justify-content:flex-end;margin-top:.85rem}.help,.foot,.empty{color:var(--muted)}.help{margin-top:.75rem;font-size:.86rem}.foot{margin-top:1rem;font-size:.8rem}.summary{margin-top:.85rem;display:grid;gap:.5rem}.summary div{border-left:3px solid #a65c49;background:#fcf3ed;padding:.55rem .75rem;border-radius:5px}.empty{margin-top:.8rem}.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-top:1rem}.tile{min-height:105px;border:1px solid #b7d0c5;background:#e7f2ec;border-radius:11px;padding:.5rem;overflow-wrap:anywhere;font-size:.9rem}.tile[data-kind="i"]{background:#f5efe0;border-color:#d7c7a4}.tile.open{background:#fff7de;border-color:#a16b04}.tile.matched{background:#e6f5e9;border-color:#67a77d}.tile small{display:block;font-size:.72rem;color:var(--muted);margin-bottom:.25rem}.list{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.8rem}.entry{background:#f7faf6;border:1px solid var(--line);border-radius:11px;padding:.75rem .9rem}.entry small{color:var(--muted)}.entry h3{font-size:1.05rem;margin:.25rem 0}.entry p{font-size:.9rem}.search-settings{grid-template-columns:1fr 1fr}.memory-settings{grid-template-columns:1fr auto}
+@media(max-width:760px){.settings{grid-template-columns:1fr 1fr}.settings label:first-child{grid-column:1/-1}.settings .primary{grid-column:1/-1}.search-settings label:first-child,.memory-settings label:first-child{grid-column:auto}.memory-settings .primary{grid-column:auto}}
+@media(max-width:520px){.wrap{width:calc(100% - 1.25rem)}.modes{gap:.35rem}.mode{padding:.55rem .42rem;min-height:55px}.mode span{display:none}.choices,.list{grid-template-columns:1fr}.deck{grid-template-columns:repeat(2,1fr)}.tile{min-height:84px}.search-settings{grid-template-columns:1fr}.hero{padding:1.35rem 0 1.6rem}.hero .wrap{gap:.65rem}.count{padding:.3rem .65rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true">+</span> FarmaRepàs <small>CFGM Farmàcia</small></div></header>
+<section class="hero"><div class="wrap"><div><h1>Principis actius i indicacions</h1><p>Practica la relació entre cada fàrmac i els seus usos terapèutics.</p></div><div class="count" id="total"></div></div></section>
+<main class="wrap">
+<nav class="modes" aria-label="Mode d’estudi">
+<button class="mode" data-mode="quiz" aria-pressed="true"><b>Qüestionari</b><span>Tria entre 4 respostes</span></button>
+<button class="mode" data-mode="memory" aria-pressed="false"><b>Parelles</b><span>Gira les cartes i relaciona-les</span></button>
+<button class="mode" data-mode="search" aria-pressed="false"><b>Fitxes</b><span>Cerca un fàrmac o una indicació</span></button>
+</nav>
+<section class="panel" aria-label="Activitat">
+<div id="settings"></div>
+<div id="stage" class="stage"></div>
+</section>
+<footer class="foot">Material de repàs basat en <cite>Grups terapèutics Marta 2.0</cite>. Cada fitxa recull una indicació seleccionada.</footer>
+</main>
+<script>
+"use strict";
+const cards = [
+ {
+  "id": 1,
+  "g": "A",
+  "p": "Fluorur sòdic (gotes orals)",
+  "i": "Prevenció de la càries dental",
+  "tags": [
+   "càries"
+  ]
+ },
+ {
+  "id": 2,
+  "g": "A",
+  "p": "Miconazol (gel oral)",
+  "i": "Tractament de la candidiasi orofaríngia",
+  "tags": [
+   "fongs"
+  ]
+ },
+ {
+  "id": 3,
+  "g": "A",
+  "p": "Bencidamina (ús bucofaringi)",
+  "i": "Alleujament del dolor i la irritació de la boca o la gola",
+  "tags": [
+   "boca"
+  ]
+ },
+ {
+  "id": 4,
+  "g": "A",
+  "p": "Almagat",
+  "i": "Alleujament simptomàtic de l’acidesa d’estómac",
+  "tags": [
+   "àcid"
+  ]
+ },
+ {
+  "id": 5,
+  "g": "A",
+  "p": "Omeprazol",
+  "i": "Tractament de la malaltia per reflux gastroesofàgic",
+  "tags": [
+   "àcid"
+  ]
+ },
+ {
+  "id": 6,
+  "g": "A",
+  "p": "Macrogol",
+  "i": "Tractament del restrenyiment",
+  "tags": [
+   "restrenyiment"
+  ]
+ },
+ {
+  "id": 7,
+  "g": "A",
+  "p": "Loperamida",
+  "i": "Alleujament simptomàtic de la diarrea aguda",
+  "tags": [
+   "diarrea"
+  ]
+ },
+ {
+  "id": 8,
+  "g": "A",
+  "p": "Racecadotril",
+  "i": "Tractament simptomàtic de la diarrea aguda",
+  "tags": [
+   "diarrea"
+  ]
+ },
+ {
+  "id": 9,
+  "g": "A",
+  "p": "Mesalazina",
+  "i": "Tractament de la colitis ulcerosa",
+  "tags": [
+   "inflamació-intestinal"
+  ]
+ },
+ {
+  "id": 10,
+  "g": "A",
+  "p": "Metformina",
+  "i": "Control de la glucèmia en la diabetis mellitus de tipus 2",
+  "tags": [
+   "diabetis"
+  ]
+ },
+ {
+  "id": 11,
+  "g": "A",
+  "p": "Insulina",
+  "i": "Tractament de la diabetis mellitus de tipus 1",
+  "tags": [
+   "diabetis"
+  ]
+ },
+ {
+  "id": 12,
+  "g": "A",
+  "p": "Repaglinida",
+  "i": "Control de la glucèmia en adults amb diabetis de tipus 2",
+  "tags": [
+   "diabetis"
+  ]
+ },
+ {
+  "id": 13,
+  "g": "B",
+  "p": "Enoxaparina",
+  "i": "Prevenció de tromboembolisme venós en contextos de risc com la cirurgia",
+  "tags": [
+   "trombosi"
+  ]
+ },
+ {
+  "id": 14,
+  "g": "B",
+  "p": "Acenocumarol",
+  "i": "Prevenció i tractament de complicacions tromboembòliques",
+  "tags": [
+   "trombosi"
+  ]
+ },
+ {
+  "id": 15,
+  "g": "B",
+  "p": "Apixaban",
+  "i": "Prevenció d’ictus i embòlia sistèmica en la fibril·lació auricular no valvular quan està indicat",
+  "tags": [
+   "trombosi"
+  ]
+ },
+ {
+  "id": 16,
+  "g": "B",
+  "p": "Àcid tranexàmic",
+  "i": "Prevenció o tractament d’hemorràgies associades a fibrinòlisi excessiva",
+  "tags": [
+   "hemorràgia"
+  ]
+ },
+ {
+  "id": 17,
+  "g": "B",
+  "p": "Sulfat ferrós (via oral)",
+  "i": "Tractament de l’anèmia per dèficit de ferro",
+  "tags": [
+   "anèmia"
+  ]
+ },
+ {
+  "id": 18,
+  "g": "C",
+  "p": "Amiodarona",
+  "i": "Tractament de determinades arrítmies cardíaques",
+  "tags": [
+   "cardio"
+  ]
+ },
+ {
+  "id": 19,
+  "g": "C",
+  "p": "Furosemida",
+  "i": "Tractament de l’edema associat a insuficiència cardíaca",
+  "tags": [
+   "cardio"
+  ]
+ },
+ {
+  "id": 20,
+  "g": "C",
+  "p": "Bisoprolol",
+  "i": "Tractament de la hipertensió arterial",
+  "tags": [
+   "cardio"
+  ]
+ },
+ {
+  "id": 21,
+  "g": "C",
+  "p": "Amlodipina",
+  "i": "Tractament de l’angina de pit estable",
+  "tags": [
+   "cardio"
+  ]
+ },
+ {
+  "id": 22,
+  "g": "C",
+  "p": "Enalapril",
+  "i": "Tractament de la hipertensió arterial",
+  "tags": [
+   "cardio"
+  ]
+ },
+ {
+  "id": 23,
+  "g": "C",
+  "p": "Atorvastatina",
+  "i": "Reducció del colesterol LDL en la hipercolesterolèmia",
+  "tags": [
+   "colesterol"
+  ]
+ },
+ {
+  "id": 24,
+  "g": "C",
+  "p": "Ezetimiba",
+  "i": "Tractament de la hipercolesterolèmia mitjançant la reducció de l’absorció intestinal de colesterol",
+  "tags": [
+   "colesterol"
+  ]
+ },
+ {
+  "id": 25,
+  "g": "D",
+  "p": "Clotrimazol (crema cutània)",
+  "i": "Tractament del peu d’atleta",
+  "tags": [
+   "fongs"
+  ]
+ },
+ {
+  "id": 26,
+  "g": "D",
+  "p": "Terbinafina (crema cutània)",
+  "i": "Tractament d’infeccions cutànies per dermatòfits, com el peu d’atleta",
+  "tags": [
+   "fongs"
+  ]
+ },
+ {
+  "id": 27,
+  "g": "D",
+  "p": "Calcipotriol (ús cutani)",
+  "i": "Tractament de la psoriasi en plaques",
+  "tags": [
+   "psoriasi"
+  ]
+ },
+ {
+  "id": 28,
+  "g": "D",
+  "p": "Clorhexidina (solució cutània)",
+  "i": "Antisèpsia de la pell",
+  "tags": [
+   "antisèpsia"
+  ]
+ },
+ {
+  "id": 29,
+  "g": "D",
+  "p": "Povidona iodada (solució cutània)",
+  "i": "Antisèpsia de petites ferides superficials",
+  "tags": [
+   "antisèpsia"
+  ]
+ },
+ {
+  "id": 30,
+  "g": "D",
+  "p": "Adapalè (ús cutani)",
+  "i": "Tractament tòpic de l’acne vulgar",
+  "tags": [
+   "acne"
+  ]
+ },
+ {
+  "id": 31,
+  "g": "D",
+  "p": "Isotretinoïna (via oral)",
+  "i": "Tractament de formes greus d’acne resistents al tractament habitual",
+  "tags": [
+   "acne"
+  ]
+ },
+ {
+  "id": 32,
+  "g": "D",
+  "p": "Finasterida (1 mg)",
+  "i": "Tractament de l’alopècia androgenètica masculina",
+  "tags": [
+   "pròstata",
+   "cabell"
+  ]
+ },
+ {
+  "id": 33,
+  "g": "G",
+  "p": "Clotrimazol (ús vaginal)",
+  "i": "Tractament de la candidiasi vulvovaginal",
+  "tags": [
+   "fongs"
+  ]
+ },
+ {
+  "id": 34,
+  "g": "G",
+  "p": "Levonorgestrel (via oral)",
+  "i": "Prevenció de l’embaràs després d’una relació sexual sense protecció",
+  "tags": [
+   "anticoncepció"
+  ]
+ },
+ {
+  "id": 35,
+  "g": "G",
+  "p": "Acetat d’ulipristal (via oral)",
+  "i": "Prevenció de l’embaràs després d’una relació sexual sense protecció",
+  "tags": [
+   "anticoncepció"
+  ]
+ },
+ {
+  "id": 36,
+  "g": "G",
+  "p": "Oxibutinina",
+  "i": "Tractament de la urgència i la incontinència urinàries per bufeta hiperactiva",
+  "tags": [
+   "bufeta"
+  ]
+ },
+ {
+  "id": 37,
+  "g": "G",
+  "p": "Sildenafil (via oral per a ús urològic)",
+  "i": "Tractament de la disfunció erèctil",
+  "tags": [
+   "erèctil"
+  ]
+ },
+ {
+  "id": 38,
+  "g": "G",
+  "p": "Tamsulosina",
+  "i": "Alleujament dels símptomes urinaris de la hiperplàsia benigna de pròstata",
+  "tags": [
+   "pròstata"
+  ]
+ },
+ {
+  "id": 39,
+  "g": "G",
+  "p": "Finasterida (5 mg)",
+  "i": "Tractament de la hiperplàsia benigna de pròstata",
+  "tags": [
+   "pròstata"
+  ]
+ },
+ {
+  "id": 40,
+  "g": "H",
+  "p": "Desmopressina",
+  "i": "Tractament de la diabetis insípida central",
+  "tags": [
+   "diabetis-insípida"
+  ]
+ },
+ {
+  "id": 41,
+  "g": "H",
+  "p": "Levotiroxina sòdica",
+  "i": "Tractament substitutiu de l’hipotiroïdisme",
+  "tags": [
+   "tiroide-baixa"
+  ]
+ },
+ {
+  "id": 42,
+  "g": "H",
+  "p": "Carbimazol",
+  "i": "Tractament de l’hipertiroïdisme",
+  "tags": [
+   "tiroide-alta"
+  ]
+ },
+ {
+  "id": 43,
+  "g": "H",
+  "p": "Tiamazol",
+  "i": "Tractament de l’hipertiroïdisme",
+  "tags": [
+   "tiroide-alta"
+  ]
+ },
+ {
+  "id": 44,
+  "g": "H",
+  "p": "Glucagó",
+  "i": "Tractament de rescat de la hipoglucèmia greu en persones amb diabetis tractada amb insulina",
+  "tags": [
+   "hipoglucèmia"
+  ]
+ },
+ {
+  "id": 45,
+  "g": "H",
+  "p": "Teriparatida",
+  "i": "Tractament de l’osteoporosi amb risc elevat de fractura",
+  "tags": [
+   "os"
+  ]
+ },
+ {
+  "id": 46,
+  "g": "J",
+  "p": "Doxiciclina (via oral)",
+  "i": "Tractament de determinades formes d’acne inflamatori",
+  "tags": [
+   "acne",
+   "bacteris"
+  ]
+ },
+ {
+  "id": 47,
+  "g": "J",
+  "p": "Amoxicil·lina",
+  "i": "Tractament de determinades infeccions bacterianes per microorganismes sensibles",
+  "tags": [
+   "bacteris"
+  ]
+ },
+ {
+  "id": 48,
+  "g": "J",
+  "p": "Nitrofurantoïna (via oral)",
+  "i": "Tractament de la cistitis aguda no complicada en dones",
+  "tags": [
+   "bacteris"
+  ]
+ },
+ {
+  "id": 49,
+  "g": "J",
+  "p": "Fosfomicina trometamol (via oral)",
+  "i": "Tractament de la cistitis aguda no complicada en dones",
+  "tags": [
+   "bacteris"
+  ]
+ },
+ {
+  "id": 50,
+  "g": "J",
+  "p": "Rifampicina (en combinació)",
+  "i": "Tractament de la tuberculosi amb altres antituberculosos",
+  "tags": [
+   "bacteris"
+  ]
+ },
+ {
+  "id": 51,
+  "g": "J",
+  "p": "Aciclovir (via oral)",
+  "i": "Tractament d’infeccions per herpes simple",
+  "tags": [
+   "herpes"
+  ]
+ },
+ {
+  "id": 52,
+  "g": "J",
+  "p": "Valaciclovir (via oral)",
+  "i": "Tractament de l’herpes zòster",
+  "tags": [
+   "herpes"
+  ]
+ },
+ {
+  "id": 53,
+  "g": "L",
+  "p": "Ciclofosfamida",
+  "i": "Tractament de determinades neoplàsies, com alguns limfomes",
+  "tags": [
+   "neoplàsies"
+  ]
+ },
+ {
+  "id": 54,
+  "g": "L",
+  "p": "Tamoxifè",
+  "i": "Tractament de determinats càncers de mama sensibles als estrògens",
+  "tags": [
+   "neoplàsies"
+  ]
+ },
+ {
+  "id": 55,
+  "g": "L",
+  "p": "Bicalutamida",
+  "i": "Tractament de determinats casos de càncer de pròstata",
+  "tags": [
+   "neoplàsies"
+  ]
+ },
+ {
+  "id": 56,
+  "g": "L",
+  "p": "Anastrozol",
+  "i": "Tractament de determinats càncers de mama hormonodependents en la postmenopausa",
+  "tags": [
+   "neoplàsies"
+  ]
+ },
+ {
+  "id": 57,
+  "g": "L",
+  "p": "Tacrolimus (ús sistèmic)",
+  "i": "Prevenció del rebuig després d’un trasplantament d’òrgan",
+  "tags": [
+   "trasplantament"
+  ]
+ },
+ {
+  "id": 58,
+  "g": "L",
+  "p": "Leflunomida",
+  "i": "Tractament de l’artritis reumatoide activa",
+  "tags": [
+   "reumàtic"
+  ]
+ },
+ {
+  "id": 59,
+  "g": "L",
+  "p": "Metotrexat (presentació subcutània)",
+  "i": "Tractament de l’artritis reumatoide activa",
+  "tags": [
+   "reumàtic",
+   "psoriasi",
+   "inflamació-intestinal",
+   "neoplàsies"
+  ]
+ },
+ {
+  "id": 60,
+  "g": "M",
+  "p": "Dexketoprofè (via oral)",
+  "i": "Alleujament del dolor agut, com el dolor dental o musculoesquelètic",
+  "tags": [
+   "dolor"
+  ]
+ },
+ {
+  "id": 61,
+  "g": "M",
+  "p": "Ibuprofèn (via oral)",
+  "i": "Alleujament del dolor lleu o moderat i de la febre",
+  "tags": [
+   "dolor",
+   "migranya"
+  ]
+ },
+ {
+  "id": 62,
+  "g": "M",
+  "p": "Baclofèn",
+  "i": "Tractament de l’espasticitat d’origen neurològic",
+  "tags": [
+   "espasticitat"
+  ]
+ },
+ {
+  "id": 63,
+  "g": "M",
+  "p": "Al·lopurinol",
+  "i": "Control a llarg termini de l’excés d’àcid úric en la gota",
+  "tags": [
+   "gota"
+  ]
+ },
+ {
+  "id": 64,
+  "g": "M",
+  "p": "Àcid alendrònic (via oral)",
+  "i": "Tractament de l’osteoporosi postmenopàusica",
+  "tags": [
+   "os"
+  ]
+ },
+ {
+  "id": 65,
+  "g": "N",
+  "p": "Paracetamol",
+  "i": "Alleujament del dolor i reducció de la febre",
+  "tags": [
+   "dolor",
+   "migranya"
+  ]
+ },
+ {
+  "id": 66,
+  "g": "N",
+  "p": "Sumatriptan",
+  "i": "Tractament de la crisi aguda de migranya",
+  "tags": [
+   "migranya"
+  ]
+ },
+ {
+  "id": 67,
+  "g": "N",
+  "p": "Levetiracetam",
+  "i": "Tractament de determinades crisis epilèptiques",
+  "tags": [
+   "epilèpsia"
+  ]
+ },
+ {
+  "id": 68,
+  "g": "N",
+  "p": "Rasagilina",
+  "i": "Tractament simptomàtic de la malaltia de Parkinson",
+  "tags": [
+   "parkinson"
+  ]
+ },
+ {
+  "id": 69,
+  "g": "N",
+  "p": "Sertralina",
+  "i": "Tractament d’episodis de depressió major",
+  "tags": [
+   "depressió"
+  ]
+ },
+ {
+  "id": 70,
+  "g": "N",
+  "p": "Donepezil",
+  "i": "Tractament simptomàtic de la demència d’Alzheimer lleu a moderadament greu",
+  "tags": [
+   "alzheimer"
+  ]
+ },
+ {
+  "id": 71,
+  "g": "N",
+  "p": "Memantina",
+  "i": "Tractament de la malaltia d’Alzheimer moderada a greu",
+  "tags": [
+   "alzheimer"
+  ]
+ },
+ {
+  "id": 72,
+  "g": "P",
+  "p": "Atovacuona + proguanil",
+  "i": "Prevenció del paludisme en zones de risc quan està indicada",
+  "tags": [
+   "malària"
+  ]
+ },
+ {
+  "id": 73,
+  "g": "P",
+  "p": "Mebendazol",
+  "i": "Tractament de l’oxiürosi",
+  "tags": [
+   "cucs"
+  ]
+ },
+ {
+  "id": 74,
+  "g": "P",
+  "p": "Pirantel",
+  "i": "Tractament de determinades parasitosis intestinals per cucs",
+  "tags": [
+   "cucs"
+  ]
+ },
+ {
+  "id": 75,
+  "g": "P",
+  "p": "Permetrina (crema al 5 %)",
+  "i": "Tractament de l’escabiosi o sarna",
+  "tags": [
+   "sarna"
+  ]
+ },
+ {
+  "id": 76,
+  "g": "R",
+  "p": "Oximetazolina (via nasal)",
+  "i": "Alleujament temporal de la congestió nasal",
+  "tags": [
+   "nas"
+  ]
+ },
+ {
+  "id": 77,
+  "g": "R",
+  "p": "Budesonida (via nasal)",
+  "i": "Tractament de la rinitis al·lèrgica",
+  "tags": [
+   "nas",
+   "al·lèrgia"
+  ]
+ },
+ {
+  "id": 78,
+  "g": "R",
+  "p": "Salbutamol (via inhalada)",
+  "i": "Alleujament ràpid del broncoespasme en l’asma",
+  "tags": [
+   "asma",
+   "mpoc"
+  ]
+ },
+ {
+  "id": 79,
+  "g": "R",
+  "p": "Budesonida (via inhalada)",
+  "i": "Tractament de manteniment de l’asma",
+  "tags": [
+   "asma",
+   "mpoc"
+  ]
+ },
+ {
+  "id": 80,
+  "g": "R",
+  "p": "Tiotropi (via inhalada)",
+  "i": "Tractament broncodilatador de manteniment de la MPOC",
+  "tags": [
+   "asma",
+   "mpoc"
+  ]
+ },
+ {
+  "id": 81,
+  "g": "R",
+  "p": "Montelukast",
+  "i": "Tractament de control de l’asma en pacients seleccionats",
+  "tags": [
+   "asma"
+  ]
+ },
+ {
+  "id": 82,
+  "g": "R",
+  "p": "Acetilcisteïna (via oral)",
+  "i": "Reducció de la viscositat de les secrecions bronquials",
+  "tags": [
+   "tos"
+  ]
+ },
+ {
+  "id": 83,
+  "g": "R",
+  "p": "Dextrometorfà",
+  "i": "Alleujament simptomàtic de la tos seca",
+  "tags": [
+   "tos"
+  ]
+ },
+ {
+  "id": 84,
+  "g": "R",
+  "p": "Desloratadina",
+  "i": "Alleujament dels símptomes de la rinitis al·lèrgica i la urticària",
+  "tags": [
+   "nas",
+   "al·lèrgia"
+  ]
+ },
+ {
+  "id": 85,
+  "g": "S",
+  "p": "Tobramicina (col·liri)",
+  "i": "Tractament d’infeccions bacterianes externes de l’ull",
+  "tags": [
+   "bacteris-oculars"
+  ]
+ },
+ {
+  "id": 86,
+  "g": "S",
+  "p": "Aciclovir (pomada oftàlmica)",
+  "i": "Tractament de la queratitis herpètica",
+  "tags": [
+   "herpes"
+  ]
+ },
+ {
+  "id": 87,
+  "g": "S",
+  "p": "Timolol (col·liri)",
+  "i": "Reducció de la pressió intraocular en el glaucoma d’angle obert",
+  "tags": [
+   "glaucoma"
+  ]
+ },
+ {
+  "id": 88,
+  "g": "S",
+  "p": "Latanoprost (col·liri)",
+  "i": "Reducció de la pressió intraocular en el glaucoma d’angle obert o la hipertensió ocular",
+  "tags": [
+   "glaucoma"
+  ]
+ },
+ {
+  "id": 89,
+  "g": "S",
+  "p": "Olopatadina (col·liri)",
+  "i": "Alleujament dels símptomes oculars de la conjuntivitis al·lèrgica estacional",
+  "tags": [
+   "al·lèrgia"
+  ]
+ },
+ {
+  "id": 90,
+  "g": "S",
+  "p": "Ciprofloxacina (gotes òtiques)",
+  "i": "Tractament de determinades otitis externes bacterianes",
+  "tags": [
+   "otitis"
+  ]
+ }
+];
+const groups = {
+ A:"Tracte alimentari i metabolisme", B:"Sang i òrgans hematopoètics",
+ C:"Sistema cardiovascular", D:"Dermatologia", G:"Sistema genitourinari i hormones sexuals",
+ H:"Preparacions hormonals sistèmiques", J:"Antiinfecciosos d’ús sistèmic",
+ L:"Antineoplàsics i immunosupressors", M:"Sistema musculoesquelètic",
+ N:"Sistema nerviós", P:"Antiparasitaris", R:"Sistema respiratori", S:"Òrgans dels sentits"
+};
+const settings = document.querySelector("#settings");
+const stage = document.querySelector("#stage");
+const total = document.querySelector("#total");
+total.innerHTML = `<b>${cards.length}</b> relacions · ${Object.keys(groups).length} grups`;
+const normalize = value => value.toLocaleLowerCase("ca").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let mode = "quiz";
+let group = "";
+let direction = "mix";
+let length = 10;
+let quiz;
+let memory;
+let memoryTimer;
+
+function shuffle(items) {
+ const copy = [...items];
+ for (let i = copy.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [copy[i], copy[j]] = [copy[j], copy[i]];
+ }
+ return copy;
+}
+function pool() {
+ return group ? cards.filter(card => card.g === group) : cards;
+}
+function overlaps(first, second) {
+ return first.tags.some(tag => second.tags.includes(tag)) ||
+  normalize(first.p.split(" (")[0]) === normalize(second.p.split(" (")[0]);
+}
+function groupSelect() {
+ return `<label>Grup terapèutic<select id="group"><option value="">Tots els grups</option>${
+  Object.entries(groups).map(([key, name]) => `<option value="${key}" ${group === key ? "selected" : ""}>${key} · ${name}</option>`).join("")
+ }</select></label>`;
+}
+function focusStage() {
+ const heading = stage.querySelector("h2");
+ if (heading) { heading.tabIndex = -1; heading.focus(); }
+}
+function setMode(nextMode) {
+ clearTimeout(memoryTimer);
+ mode = nextMode;
+ document.querySelectorAll(".mode").forEach(button => button.setAttribute("aria-pressed", button.dataset.mode === mode));
+ if (mode === "quiz") {
+  settings.innerHTML = `<div class="settings">${groupSelect()}
+   <label>Sentit<select id="direction"><option value="mix">Alterna els dos sentits</option><option value="p">Principi actiu → indicació</option><option value="i">Indicació → principi actiu</option></select></label>
+   <label>Preguntes<select id="length"><option>5</option><option>10</option><option>20</option></select></label>
+   <button class="primary" id="start">Nova ronda</button></div>`;
+  settings.querySelector("#direction").value = direction;
+  settings.querySelector("#length").value = length;
+  settings.querySelector("#direction").onchange = event => { direction = event.target.value; startQuiz(); };
+  settings.querySelector("#length").onchange = event => { length = Number(event.target.value); startQuiz(); };
+  settings.querySelector("#start").onclick = () => { startQuiz(); focusStage(); };
+  startQuiz();
+ } else if (mode === "memory") {
+  settings.innerHTML = `<div class="settings memory-settings">${groupSelect()}<button class="primary" id="start">Noves parelles</button></div>`;
+  settings.querySelector("#start").onclick = () => { startMemory(); focusStage(); };
+  startMemory();
+ } else {
+  settings.innerHTML = `<div class="settings search-settings">${groupSelect()}<label>Cerca<input id="search" type="search" placeholder="Ex. metformina o diabetis" autocomplete="off"></label></div>`;
+  settings.querySelector("#search").oninput = renderSearch;
+  renderSearch();
+ }
+ settings.querySelector("#group").onchange = event => {
+  group = event.target.value;
+  if (mode === "quiz") startQuiz();
+  else if (mode === "memory") startMemory();
+  else renderSearch();
+ };
+}
+function createQuestion(card, from) {
+ const to = from === "p" ? "i" : "p";
+ const eligible = cards.filter(other => !overlaps(card, other));
+ const options = [];
+ const sameGroup = shuffle(eligible.filter(other => other.g === card.g));
+ const otherGroups = shuffle(eligible.filter(other => other.g !== card.g));
+ for (const other of [...sameGroup, ...otherGroups]) {
+  if (options.every(option => !overlaps(option, other) && option[to] !== other[to])) options.push(other);
+  if (options.length === 3) break;
+ }
+ return { card, from, to, options: shuffle([card, ...options]) };
+}
+function startQuiz(selected = pool()) {
+ const firstDirection = Math.random() < .5 ? "p" : "i";
+ quiz = {
+  questions: shuffle(selected).slice(0, length).map((card,index) =>
+   createQuestion(card, direction !== "mix" ? direction : (index % 2 ? (firstDirection === "p" ? "i" : "p") : firstDirection))),
+  index:0, score:0, missed:[], answer:null
+ };
+ renderQuestion();
+}
+function renderQuestion() {
+ const { questions, index, score, answer } = quiz;
+ if (index >= questions.length) { renderResults(); return; }
+ const question = questions[index];
+ const {card, from, to, options} = question;
+ const answered = answer !== null;
+ const correct = answered && answer === card.id;
+ stage.innerHTML = `<div class="status"><span>Pregunta ${index + 1} de ${questions.length}</span><span>${score} ${score === 1 ? "encert" : "encerts"}</span></div>
+  <progress aria-label="Progrés de la ronda" max="${questions.length}" value="${index + Number(answered)}"></progress>
+  <p class="prompt">${from === "p" ? "Quina indicació s’associa amb aquest principi actiu?" : "Quin dels principis actius s’associa amb aquesta indicació?"}</p>
+  <h2>${card[from]}</h2>
+  <div class="choices">${options.map((option,i) => {
+   const state = !answered ? "" : option.id === card.id ? "good" : option.id === answer ? "bad" : "";
+   const label = state === "good" ? " · Correcta" : state === "bad" ? " · Incorrecta" : "";
+   return `<button class="choice ${state}" data-id="${option.id}" ${answered ? "disabled" : ""}>
+    <span class="letter" aria-hidden="true">${"ABCD"[i]}</span><span>${option[to]}${label}</span></button>`;
+  }).join("")}</div>
+  ${answered ? `<div class="feedback ${correct ? "" : "bad"}" tabindex="-1" id="feedback"><b>${correct ? "Correcte!" : "Resposta incorrecta"}</b><br>${card.p} → ${card.i}</div>
+   <div class="actions"><button id="next" class="primary">${index + 1 === questions.length ? "Veure el resultat" : "Pregunta següent"}</button></div>` : ""}
+  ${questions.length < length && group ? '<p class="help">La ronda inclou totes les fitxes disponibles d’aquest grup o d’aquest repàs.</p>' : ""}`;
+ stage.querySelectorAll(".choice").forEach(button => button.onclick = () => {
+  if (quiz.answer !== null) return;
+  quiz.answer = Number(button.dataset.id);
+  if (quiz.answer === card.id) quiz.score++;
+  else quiz.missed.push(card);
+  renderQuestion();
+  stage.querySelector("#feedback").focus();
+ });
+ const next = stage.querySelector("#next");
+ if (next) next.onclick = () => { quiz.index++; quiz.answer = null; renderQuestion(); focusStage(); };
+}
+function renderResults() {
+ const { score, questions, missed } = quiz;
+ stage.innerHTML = `<h2>Resultat de la ronda</h2><p class="help">${score} ${score === 1 ? "encert" : "encerts"} de ${questions.length}</p>
+  ${missed.length ? `<div class="summary" aria-label="Relacions per repassar">${missed.map(card => `<div><b>${card.p}</b> → ${card.i}</div>`).join("")}</div>` : '<p class="feedback">Has encertat totes les preguntes.</p>'}
+  <div class="actions">${missed.length ? '<button class="secondary" id="retry">Repetir els errors</button>' : ""}<button class="primary" id="again">Una altra ronda</button></div>`;
+ stage.querySelector("#again").onclick = () => { startQuiz(); focusStage(); };
+ const retry = stage.querySelector("#retry");
+ if (retry) retry.onclick = () => { startQuiz(missed); focusStage(); };
+}
+function startMemory() {
+ clearTimeout(memoryTimer);
+ const selected = [];
+ for (const card of shuffle(pool())) {
+  if (selected.every(other => !overlaps(other, card))) selected.push(card);
+  if (selected.length === 6) break;
+ }
+ memory = {
+  deck:shuffle(selected.flatMap(card => ["p","i"].map(kind => ({card,kind})))),
+  total:selected.length, open:[], matched:new Set(), tries:0, notice:""
+ };
+ renderMemory();
+}
+function renderMemory(focusIndex) {
+ const {deck, total, open, matched, tries, notice} = memory;
+ stage.innerHTML = `<div class="status"><span>${matched.size} de ${total} parelles</span><span>${tries} ${tries === 1 ? "intent" : "intents"}</span></div>
+ <h2 style="margin-top:.65rem">Troba les parelles</h2><p class="help">Gira un principi actiu i la indicació que hi correspon.</p>
+ <div class="deck">${deck.map(({card,kind}, index) => {
+  const solved = matched.has(card.id);
+  const shown = solved || open.includes(index);
+  const label = kind === "p" ? "Principi actiu" : "Indicació";
+  return `<button class="tile ${solved ? "matched" : shown ? "open" : ""}" data-kind="${kind}" data-index="${index}"
+   aria-label="Carta ${index + 1}. ${label}${shown ? ". " + card[kind] : ""}${solved ? ". Parella trobada" : ""}" aria-disabled="${solved || shown || open.length === 2}">
+   <small>${label}</small>${shown ? card[kind] : "Gira la carta"}</button>`;
+ }).join("")}</div><p class="help" role="status">${matched.size === total ? "Has trobat totes les parelles!" : notice}</p>`;
+ stage.querySelectorAll(".tile").forEach(button => button.onclick = () => {
+  if (button.getAttribute("aria-disabled") === "true") return;
+  flip(Number(button.dataset.index));
+ });
+ if (focusIndex !== undefined) stage.querySelector(`[data-index="${focusIndex}"]`)?.focus();
+}
+function flip(index) {
+ const {open, deck, matched} = memory;
+ open.push(index);
+ memory.notice = "";
+ if (open.length === 2) {
+  memory.tries++;
+  if (deck[open[0]].card.id === deck[open[1]].card.id) {
+   matched.add(deck[index].card.id);
+   open.length = 0;
+   memory.notice = "Parella trobada.";
+  } else {
+   memory.notice = "Aquestes dues cartes formen parelles diferents.";
+   memoryTimer = setTimeout(() => {
+    open.length = 0;
+    const active = document.activeElement?.dataset.index;
+    renderMemory(active === undefined ? undefined : Number(active));
+   }, 1800);
+  }
+ }
+ renderMemory(index);
+}
+function renderSearch() {
+ const terms = normalize(settings.querySelector("#search").value).trim().split(/\s+/).filter(Boolean);
+ const found = pool().filter(card => {
+  const content = normalize([card.p,card.i,groups[card.g]].join(" "));
+  return terms.every(term => content.includes(term));
+ }).sort((first,second) => first.p.localeCompare(second.p,"ca"));
+ stage.innerHTML = `<h2>Fitxes de repàs</h2><p class="help" role="status">${found.length} ${found.length === 1 ? "fitxa" : "fitxes"}</p>
+  ${found.length ? `<div class="list">${found.map(card => `<article class="entry"><small>${card.g} · ${groups[card.g]}</small><h3>${card.p}</h3><p>${card.i}</p></article>`).join("")}</div>` : '<p class="empty">Cap fitxa coincideix amb la cerca.</p>'}`;
+}
+document.querySelectorAll(".mode").forEach(button => button.onclick = () => setMode(button.dataset.mode));
+setMode("quiz");
+</script>
+</body>
+</html>
