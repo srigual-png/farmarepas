@@ -16,6 +16,7 @@ main{padding:1.35rem 0 2rem}.modes{display:grid;grid-template-columns:repeat(3,1
 @media(max-width:520px){.wrap{width:calc(100% - 1.25rem)}.modes{gap:.35rem}.mode{padding:.55rem .42rem;min-height:55px}.mode span{display:none}.choices,.list{grid-template-columns:1fr}.deck{grid-template-columns:repeat(2,1fr)}.tile{min-height:84px}.search-settings{grid-template-columns:1fr}.hero{padding:1.35rem 0 1.6rem}.hero .wrap{gap:.65rem}.count{padding:.3rem .65rem}}
 .foot a{color:var(--green);font-weight:700;text-underline-offset:3px}.foot a:focus-visible{outline:3px solid #a16b04;outline-offset:3px}.foot p{margin:0}.foot p+p{margin-top:.5rem}
 .deck{grid-template-columns:repeat(3,minmax(0,1fr))}.deck-heading{font-size:1.1rem;margin-top:1.4rem}.deck-heading:first-of-type{color:#65400b}.deck-heading:nth-of-type(2){color:#153f34}@media(max-width:520px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.symptom-options{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.symptom-options p{flex-basis:100%}.symptom-label{display:block;margin-top:1rem;font-weight:700}.symptom-options button{font-size:.9rem}.symptom-options .primary{background:#145848}.stage a{color:var(--green);text-underline-offset:3px}@media(max-width:760px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode span{display:none}}
 </style>
 </head>
 <body>
@@ -26,6 +27,7 @@ main{padding:1.35rem 0 2rem}.modes{display:grid;grid-template-columns:repeat(3,1
 <button class="mode" data-mode="quiz" aria-pressed="true"><b>Qüestionari</b><span>Tria entre 4 respostes</span></button>
 <button class="mode" data-mode="memory" aria-pressed="false"><b>Parelles</b><span>Gira les cartes i relaciona-les</span></button>
 <button class="mode" data-mode="search" aria-pressed="false"><b>Fitxes</b><span>Cerca un fàrmac o una indicació</span></button>
+<button class="mode" data-mode="symptoms" aria-pressed="false"><b>Del símptoma al principi actiu</b><span>Cerca i combina símptomes</span></button>
 </nav>
 <section class="panel" aria-label="Activitat">
 <div id="settings"></div>
@@ -907,6 +909,7 @@ function setMode(nextMode) {
  clearTimeout(memoryTimer);
  mode = nextMode;
  document.querySelectorAll(".mode").forEach(button => button.setAttribute("aria-pressed", button.dataset.mode === mode));
+ if (mode === "symptoms") { openSymptoms(); return; }
  if (mode === "quiz") {
   settings.innerHTML = `<div class="settings">${groupSelect()}
    <label>Sentit<select id="direction"><option value="mix">Alterna els dos sentits</option><option value="p">Principi actiu → indicació</option><option value="i">Indicació → principi actiu</option></select></label>
@@ -1057,6 +1060,121 @@ function renderSearch() {
  stage.innerHTML = `<h2>Fitxes de repàs</h2><p class="help" role="status">${found.length} ${found.length === 1 ? "fitxa" : "fitxes"}</p>
   ${found.length ? `<div class="list">${found.map(card => `<article class="entry"><small>${card.g} · ${groups[card.g]}</small><h3>${card.p}</h3><p>${card.i}</p></article>`).join("")}</div>` : '<p class="empty">Cap fitxa coincideix amb la cerca.</p>'}`;
 }
+const symptomCatalog = [
+ {id:"gola",label:"Mal de coll",aliases:["dolor de gola","mal de gola","dolor de coll","faringitis","faringitits","faringitis aguda"],cards:[3,61,65],note:"Faringitis és un diagnòstic. El dolor de gola pot tenir causes diferents. Les relacions mostrades són d’alleujament simptomàtic. La bencidamina de referència s’indica quan el procés cursa sense febre.",source:"https://cima.aemps.es/cima/dochtml/ft/58900/FichaTecnica_58900.html"},
+ {id:"febre",label:"Febre",aliases:["temperatura","fiebre","febrada"],cards:[61,65],note:"La febre és un signe amb causes diverses. Cal valorar-ne la durada, la intensitat i la resta de símptomes."},
+ {id:"cap",label:"Mal de cap",aliases:["cefalea","dolor de cap","dolor de cabeza"],cards:[61,65],note:"Una cefalea sobtada molt intensa requereix valoració urgent."},
+ {id:"dental",label:"Dolor dental",aliases:["mal de queixal","mal de dents","odontalgia"],cards:[60,61,65],note:"Els analgèsics poden alleujar el dolor. La causa dental requereix valoració odontològica."},
+ {id:"muscular",label:"Dolor muscular",aliases:["mal muscular","miàlgia","mialgia"],cards:[60,61,65]},
+ {id:"acidesa",label:"Acidesa d’estómac",aliases:["ardor","cremor estomacal","pirosi","acidez"],cards:[4,5],note:"L’almagat alleuja l’acidesa. L’omeprazol té indicacions relacionades amb l’àcid que requereixen valorar el context."},
+ {id:"reflux",label:"Regurgitació àcida",aliases:["reflux","reflux gastroesofagic","eructes acids","regurgitacio"],cards:[5],note:"El reflux és una causa possible de regurgitació. La fitxa del dossier relaciona omeprazol amb la malaltia per reflux."},
+ {id:"restrenyiment",label:"Restrenyiment",aliases:["estrenyiment","constipacio intestinal","estreñimiento","femtes dures"],cards:[6]},
+ {id:"diarrea",label:"Diarrea aguda",aliases:["diarrea","deposicions liquides","descomposicio"],cards:[7,8],note:"Cal valorar la hidratació i la causa. Sang a les femtes o febre requereixen valoració abans d’un antidiarreic."},
+ {id:"nas",label:"Nas tapat",aliases:["congestio nasal","nas embussat","nas obstruit"],cards:[76],note:"L’oximetazolina és un descongestiu d’ús temporal. La durada depèn de la presentació."},
+ {id:"rinitis",label:"Esternuts al·lèrgics",aliases:["esternuts","rinitis allergica","allergia nasal","alergia nasal"],cards:[77,84],note:"La relació pressuposa un context al·lèrgic. Els esternuts sols també poden tenir altres causes."},
+ {id:"urticaria",label:"Faves amb picor",aliases:["urticaria","faves","ronxes","habones"],cards:[84],note:"Inflor de llengua o gola, o dificultat respiratòria associada, requereixen atenció urgent."},
+ {id:"ulls",label:"Picor ocular al·lèrgica",aliases:["picor als ulls","conjuntivitis allergica","ulls amb picor"],cards:[89],note:"La relació pressuposa conjuntivitis al·lèrgica. Dolor ocular o pèrdua de visió requereixen valoració."},
+ {id:"seca",label:"Tos seca",aliases:["tos sense moc","tos irritativa","tos no productiva"],cards:[83]},
+ {id:"moc",label:"Moc bronquial espès",aliases:["tos amb moc","tos productiva","mucositat","expectoracio","flemes"],cards:[82],note:"Els mucolítics i els antitussígens responen a situacions diferents. Cal identificar el tipus de tos."},
+ {id:"alarmaResp",label:"Dificultat per respirar",aliases:["falta d aire","dispnea","ofec","no puc respirar"],cards:[],urgent:"La dificultat respiratòria pot requerir atenció urgent. Si és intensa, sobtada o s’acompanya de dolor toràcic o inflor de llengua o gola, truca al 112."},
+ {id:"alarmaEmp",label:"Impossibilitat d’empassar",aliases:["no puc empassar","no pot empassar","no puc tragar"],cards:[],urgent:"La impossibilitat d’empassar, especialment saliva, requereix valoració urgent. Si també hi ha dificultat per respirar, truca al 112."},
+ {id:"sang",label:"Sang a les femtes",aliases:["diarrea amb sang","sang en femtes","sang a la femta"],cards:[],urgent:"La sang a les femtes requereix valoració sanitària. Si el sagnat és abundant o hi ha desmai o debilitat intensa, cal atenció urgent."}
+];
+let selectedSymptoms = [];
+function symptomKey(value) {
+ return normalize(value).replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function editDistance(first, second) {
+ const row = Array.from({length:second.length+1},(_,i)=>i);
+ for(let i=1;i<=first.length;i++){
+  let diagonal=row[0]; row[0]=i;
+  for(let j=1;j<=second.length;j++){
+   const previous=row[j];
+   row[j]=Math.min(row[j]+1,row[j-1]+1,diagonal+Number(first[i-1]!==second[j-1]));
+   diagonal=previous;
+  }
+ }
+ return row[second.length];
+}
+function symptomMatches(query) {
+ const key=symptomKey(query);
+ const available=symptomCatalog.filter(item=>!selectedSymptoms.includes(item.id));
+ if(!key) return available.map(item=>({item,score:0}));
+ return available.map(item=>{
+  const score=Math.min(...[item.label,...item.aliases].map(alias=>{
+   const term=symptomKey(alias);
+   if(term===key) return 0;
+   if(term.includes(key)) return 1;
+   if(key.length>=5 && editDistance(term,key)<=2) return 2;
+   return 99;
+  }));
+  return {item,score};
+ }).filter(match=>match.score<99).sort((a,b)=>a.score-b.score);
+}
+function symptomCandidates(ids) {
+ const selected=symptomCatalog.filter(item=>ids.includes(item.id));
+ if(!selected.length || selected.some(item=>item.urgent)) return [];
+ return cards.filter(card=>selected.every(item=>item.cards.includes(card.id)) &&
+  !(ids.includes("febre") && ids.includes("diarrea")));
+}
+function openSymptoms() {
+ settings.innerHTML='<h2>Del símptoma al principi actiu</h2><p class="help">Selecciona símptomes i explora els principis actius relacionats. Afegeix-ne per afinar els resultats.</p><p class="help">Recurs educatiu per a estudiants de Farmàcia. Les coincidències indiquen relacions de repàs. Per triar un tractament cal valorar la persona, la causa, les contraindicacions i les interaccions amb un professional sanitari.</p><label class="symptom-label" for="symptom-search">Escriu un símptoma o un terme relacionat</label><input id="symptom-search" type="search" placeholder="Ex. mal de coll, febre o faringitis" autocomplete="off" aria-controls="symptom-suggestions"><div id="symptom-suggestions" class="symptom-options"></div><div id="symptom-selected" class="symptom-options" aria-label="Símptomes seleccionats"></div><button id="symptom-clear" class="secondary" type="button">Neteja la selecció</button>';
+ settings.querySelector("#symptom-search").oninput=renderSymptomSuggestions;
+ settings.querySelector("#symptom-clear").onclick=()=>{
+  selectedSymptoms=[];settings.querySelector("#symptom-search").value="";renderSymptoms();
+ };
+ renderSymptoms();
+}
+function renderSymptomSuggestions() {
+ const query=settings.querySelector("#symptom-search").value;
+ const matches=symptomMatches(query);
+ const container=settings.querySelector("#symptom-suggestions");
+ container.innerHTML="";
+ const status=document.createElement("p");
+ status.className="help";status.setAttribute("role","status");
+ status.textContent=matches.length ? (query ? matches.length+" entrades relacionades. Selecciona’n una per afegir-la." : "Tria un símptoma o escriu-lo al cercador.") : "Cap entrada disponible per a aquesta cerca. Prova una altra expressió del símptoma.";
+ container.append(status);
+ matches.forEach(({item,score})=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="secondary";
+  button.textContent=(score===2?"Volies dir «"+item.label+"»?":item.label)+" +";
+  button.onclick=()=>{
+   selectedSymptoms.push(item.id);
+   settings.querySelector("#symptom-search").value="";
+   renderSymptoms();
+   settings.querySelector("#symptom-search").focus();
+  };
+  container.append(button);
+ });
+}
+function renderSymptoms() {
+ const holder=settings.querySelector("#symptom-selected");
+ holder.innerHTML="";
+ const selected=symptomCatalog.filter(item=>selectedSymptoms.includes(item.id));
+ selected.forEach(item=>{
+  const button=document.createElement("button");button.className="primary";button.type="button";
+  button.textContent=item.label+" ×";button.setAttribute("aria-label","Treu "+item.label);
+  button.onclick=()=>{selectedSymptoms=selectedSymptoms.filter(id=>id!==item.id);renderSymptoms();};
+  holder.append(button);
+ });
+ settings.querySelector("#symptom-clear").hidden=!selected.length;
+ renderSymptomSuggestions();
+ const found=symptomCandidates(selectedSymptoms);
+ const urgent=selected.filter(item=>item.urgent);
+ let notice=urgent.map(item=>item.urgent);
+ if(selectedSymptoms.includes("febre")&&selectedSymptoms.includes("diarrea"))
+  notice.push("La combinació de diarrea i febre requereix valoració sanitària abans de triar un antidiarreic.");
+ stage.innerHTML='<h3>Principis actius relacionats</h3><p class="help" role="status">'+
+  (!selected.length ? "Afegeix el primer símptoma per veure les relacions disponibles." :
+   notice.length ? "Cal valoració sanitària per als símptomes seleccionats." :
+   found.length ? found.length+" coincidències que cobreixen tots els símptomes seleccionats." :
+   "Cap principi actiu del catàleg relacionat amb tots els símptomes seleccionats. Pots retirar un símptoma per explorar altres relacions.")+'</p>'+
+  notice.map(message=>'<p class="feedback bad">'+message+'</p>').join("")+
+  selected.filter(item=>item.note).map(item=>'<p class="help"><b>'+item.label+'</b> · '+item.note+'</p>').join("")+
+  '<div class="list">'+found.map(card=>'<article class="entry"><h3>'+card.p+'</h3><p>'+card.i+'</p><p class="help">Relacionat amb '+selected.map(item=>item.label).join(", ")+'.</p></article>').join("")+'</div>'+
+  (selected.length?'<p class="help">La selecció creuada ajuda a estudiar. Diversos símptomes poden tenir causes diferents i requerir una valoració conjunta.</p><p class="help"><a href="https://cima.aemps.es/cima/publico/home.html" target="_blank" rel="noopener noreferrer">Consulta les fitxes tècniques a CIMA</a> · <a href="https://www.nhs.uk/symptoms/sore-throat/" target="_blank" rel="noopener noreferrer">Informació sobre el mal de coll</a></p>':"");
+}
+
 document.querySelectorAll(".mode").forEach(button => button.onclick = () => setMode(button.dataset.mode));
 setMode("quiz");
 </script>
