@@ -1061,6 +1061,7 @@ function renderSearch() {
   ${found.length ? `<div class="list">${found.map(card => `<article class="entry"><small>${card.g} · ${groups[card.g]}</small><h3>${card.p}</h3><p>${card.i}</p></article>`).join("")}</div>` : '<p class="empty">Cap fitxa coincideix amb la cerca.</p>'}`;
 }
 const symptomCatalog = [
+ {"id":"cabell","label":"Caiguda del cabell","aliases":["perdua de cabell","perdua del cabell","caiguda de cabell","caiguda dels cabells","em cau el cabell","calvicie","alopecia","alopecia androgenetica","caida del pelo","caida del cabello"],"cards":[32],"note":"La caiguda del cabell té causes diverses. La fitxa de finasterida 1 mg recull l’alopècia androgenètica masculina. Propecia està indicat en homes de 18 a 41 anys en fases inicials, segons la fitxa tècnica. Cal identificar la causa abans de triar tractament.","source":"https://cima.aemps.es/cima/dochtml/ft/62441/FT_62441.html"},
  {id:"gola",label:"Mal de coll",aliases:["dolor de gola","mal de gola","dolor de coll","faringitis","faringitits","faringitis aguda"],cards:[3,61,65],note:"Faringitis és un diagnòstic. El dolor de gola pot tenir causes diferents. Les relacions mostrades són d’alleujament simptomàtic. La bencidamina de referència s’indica quan el procés cursa sense febre.",source:"https://cima.aemps.es/cima/dochtml/ft/58900/FichaTecnica_58900.html"},
  {id:"febre",label:"Febre",aliases:["temperatura","fiebre","febrada"],cards:[61,65],note:"La febre és un signe amb causes diverses. Cal valorar-ne la durada, la intensitat i la resta de símptomes."},
  {id:"cap",label:"Mal de cap",aliases:["cefalea","dolor de cap","dolor de cabeza"],cards:[61,65],note:"Una cefalea sobtada molt intensa requereix valoració urgent."},
@@ -1170,7 +1171,7 @@ function renderSymptoms() {
    found.length ? found.length+" coincidències que cobreixen tots els símptomes seleccionats." :
    "Cap principi actiu del catàleg relacionat amb tots els símptomes seleccionats. Pots retirar un símptoma per explorar altres relacions.")+'</p>'+
   notice.map(message=>'<p class="feedback bad">'+message+'</p>').join("")+
-  selected.filter(item=>item.note).map(item=>'<p class="help"><b>'+item.label+'</b> · '+item.note+'</p>').join("")+
+  selected.filter(item=>item.note).map(item=>'<p class="help"><b>'+item.label+'</b> · '+item.note+(item.source?' <a href="'+item.source+'" target="_blank" rel="noopener noreferrer">Fitxa tècnica</a>':'')+'</p>').join("")+
   '<div class="list">'+found.map(card=>'<article class="entry"><h3>'+card.p+'</h3><p>'+card.i+'</p><p class="help">Relacionat amb '+selected.map(item=>item.label).join(", ")+'.</p></article>').join("")+'</div>'+
   (selected.length?'<p class="help">La selecció creuada ajuda a estudiar. Diversos símptomes poden tenir causes diferents i requerir una valoració conjunta.</p><p class="help"><a href="https://cima.aemps.es/cima/publico/home.html" target="_blank" rel="noopener noreferrer">Consulta les fitxes tècniques a CIMA</a> · <a href="https://www.nhs.uk/symptoms/sore-throat/" target="_blank" rel="noopener noreferrer">Informació sobre el mal de coll</a></p>':"");
 }
